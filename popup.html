@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Twitch Ad Bypass</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1d2129;
+    --dim: #5f6673;
+    --line: #e3e6ec;
+    --on: #2f9e44;
+    --off: #e8590c;
+    --idle: #868e96;
+    --button: #3b5bdb;
+    --button-text: #ffffff;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1f2126;
+      --text: #e9ecef;
+      --dim: #a1a7b0;
+      --line: #33363d;
+      --on: #51cf66;
+      --off: #ff922b;
+      --idle: #868e96;
+      --button: #4c6ef5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 300px;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  header img { width: 24px; height: 24px; }
+  header h1 { margin: 0; font-size: 14px; font-weight: 600; }
+  section { padding: 12px 16px; }
+  section + section { border-top: 1px solid var(--line); }
+  .status { display: flex; align-items: flex-start; gap: 8px; }
+  .dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--idle);
+  }
+  .status[data-state="on"] .dot { background: var(--on); }
+  .status[data-state="off"] .dot { background: var(--off); }
+  label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  label input { margin: 2px 0 0; flex: none; }
+  .hint { margin: 6px 0 0; color: var(--dim); font-size: 12px; }
+  .field { margin: 2px 0 6px 21px; }
+  .field input {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: 12px ui-monospace, Consolas, monospace;
+  }
+  .field .hint { margin-top: 4px; font-size: 11px; }
+  button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--button);
+    color: var(--button-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  footer {
+    padding: 8px 16px 12px;
+    color: var(--dim);
+    font-size: 11px;
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" alt="">
+    <h1>Twitch Ad Bypass</h1>
+  </header>
+
+  <section>
+    <div class="status" id="status" data-state="idle">
+      <span class="dot"></span>
+      <span id="status-text">Checking this tab…</span>
+    </div>
+    <button id="reload" type="button" hidden>Reload tab</button>
+  </section>
+
+  <section id="settings" hidden>
+    <label><input type="checkbox" id="skip-csai"> Skip ads Twitch plays outside the stream: over a paused stream (most prerolls), above chat, or beside it</label>
+    <label><input type="checkbox" id="low-quality"> Play 360p during a break when Twitch offers no ad-free stream, instead of a black screen</label>
+    <label><input type="checkbox" id="use-proxy"> Full quality during a break, through a proxy (360p until it’s ready)</label>
+    <div class="field" id="proxy-field" hidden>
+      <input type="text" id="proxy-server" spellcheck="false" autocomplete="off" aria-label="Proxy server, host:port">
+      <p class="hint" id="proxy-note"></p>
+    </div>
+    <label><input type="checkbox" id="show-label"> Show “Blocking ads” on the player during a break</label>
+    <label><input type="checkbox" id="reload-after"> Reload the player after each break (steadier, a second slower)</label>
+    <p class="hint" id="apply-hint" hidden>Reload the tab to apply.</p>
+  </section>
+
+  <footer>Engine: <span id="engine">vaft</span></footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

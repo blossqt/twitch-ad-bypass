@@ -1,0 +1,53 @@
+/*
+ * Ads that never pass through the stream playlist, so vaft's segment work
+ * cannot touch them. Hiding them in CSS means they are gone from the first
+ * paint, rather than from vaft's next monitor tick (vaft still mutes and
+ * pauses the <video> inside, since display:none alone leaves audio playing).
+ *
+ * One rule per selector: a browser that rejects one selector drops the
+ * whole rule it sits in.
+ */
+
+/* Since July 2026: a second, ad-only player beside the stream and above chat.
+   Its slots are from uBlock Origin's quick-fixes list (uAssets issue #5184),
+   which also requires the ad to come from https://m.media-amazon.com. Some
+   now come from a CloudFront address instead, so here any video that isn't
+   the stream counts (the stream always plays from a blob: URL), as does the
+   ad player's control bar. */
+.stream-display-ad__wrapper + div > div[style^="position:"] > div[class^="Layout-sc-"]:has(video[src]:not([src^="blob:"])) {
+  display: none !important;
+}
+.stream-display-ad__wrapper + div > div[style^="position:"] > div[class^="Layout-sc-"]:has(.outstream-controls) {
+  display: none !important;
+}
+.chat-shell > div[class^="Layout-sc-"] > div[style^="transition:"]:has(video[src]:not([src^="blob:"])) {
+  display: none !important;
+}
+.chat-shell > div[class^="Layout-sc-"] > div[style^="transition:"]:has(.outstream-controls) {
+  display: none !important;
+}
+
+/* During those ads Twitch shrinks the stream with one of these classes and
+   an inline width and height. While side-ads.js has the ad hidden (and only
+   then, so a missed ad never ends up on top of the stream), give the stream
+   its full size back. The lower-third class is left alone: Twitch also sets
+   it outside ads. */
+html[data-twitch-ad-bypass-hiding] .video-player--stream-display-ad_squeezeback,
+html[data-twitch-ad-bypass-hiding] .video-player--stream-display-ad_vertical-video,
+html[data-twitch-ad-bypass-hiding] .video-player--stream-display-ad_left-third {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+}
+
+/* The "stream display ad" frame Twitch squeezes the stream into. */
+[data-test-selector="sda-wrapper"] {
+  display: none !important;
+}
+
+/* The "allow ads or get Turbo" screen Twitch shows when it spots a blocker
+   (uBlock Origin filters.txt). */
+.video-player__overlay .player-overlay-background:has(> div[class^="Layout-"] > div[class^="Layout-"] > div[class^="Layout-"] > a:is([href*="/how-to-allow-ads-browser"], [href="https://www.twitch.tv/turbo"])) {
+  display: none !important;
+}
